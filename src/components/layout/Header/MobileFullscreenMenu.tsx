@@ -34,6 +34,7 @@ export function MobileFullscreenMenu() {
         { label: 'About', href: '/about' },
         { label: 'Launches', href: '/launches' },
         { label: 'Studio', href: '/studio' },
+        { label: 'Partners', href: '/partners' },
         { label: 'Contact', href: '/contact' },
     ];
 

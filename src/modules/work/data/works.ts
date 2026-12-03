@@ -88,7 +88,7 @@ export const worksData: Project[] = [
   {
     id: "05",
     title: "HeyProData",
-    category: "Corporate Website",
+    category: "Industry Networking Platform",
     summary:
       "Film talent was everywhere. Infrastructure to connect them wasn't. We built the platform - portfolios, gigs, hiring, collaboration - in one place.",
     videoUrl: "",

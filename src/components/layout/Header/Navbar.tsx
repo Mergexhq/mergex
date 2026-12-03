@@ -358,6 +358,14 @@ export function Navbar() {
                                                       </Link>
 
                                                       <Link
+                                                          href="/partners"
+                                                          className={`font-roboto text-[10px] xl:text-[11px] 2xl:text-[11px] font-bold tracking-[0.18em] uppercase transition-all duration-200 px-3.5 xl:px-4 py-1.5 xl:py-1.5 rounded-token-sm xl:rounded-token-md ${getActiveLinkClass(pathname?.startsWith('/partners'))}`}
+                                                          onClick={() => setIsDetailMenuOpen(false)}
+                                                      >
+                                                          partners
+                                                      </Link>
+
+                                                      <Link
                                                           href="/contact"
                                                           className={`font-roboto text-[10px] xl:text-[11px] 2xl:text-[11px] font-bold tracking-[0.18em] uppercase transition-all duration-200 px-3.5 xl:px-4 py-1.5 xl:py-1.5 rounded-token-sm xl:rounded-token-md ${getActiveLinkClass(pathname?.startsWith('/contact'))}`}
                                                           onClick={() => setIsDetailMenuOpen(false)}
@@ -416,6 +424,13 @@ export function Navbar() {
                                              className={`font-roboto text-[10px] xl:text-[11px] 2xl:text-[11px] font-bold tracking-[0.18em] uppercase transition-all duration-200 px-3.5 xl:px-4 py-1.5 xl:py-1.5 rounded-token-sm xl:rounded-token-md ${getActiveLinkClass(isHome ? false : pathname === '/studio')}`}
                                          >
                                              studio
+                                         </Link>
+
+                                         <Link
+                                             href="/partners"
+                                             className={`font-roboto text-[10px] xl:text-[11px] 2xl:text-[11px] font-bold tracking-[0.18em] uppercase transition-all duration-200 px-3.5 xl:px-4 py-1.5 xl:py-1.5 rounded-token-sm xl:rounded-token-md ${getActiveLinkClass(pathname?.startsWith('/partners'))}`}
+                                         >
+                                             partners
                                          </Link>
 
                                          <Link

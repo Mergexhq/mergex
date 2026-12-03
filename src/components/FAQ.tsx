@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FAQ_ITEMS } from '@/knowledge/faq';
 
 /**
@@ -89,23 +89,20 @@ export default function FAQ() {
                                     </div>
                                 </button>
 
-                                <AnimatePresence initial={false}>
-                                    {isOpen && (
-                                        <motion.div
-                                            id={panelId}
-                                            role="region"
-                                            aria-labelledby={triggerId}
-                                            initial={{ height: 0, opacity: 0 }}
-                                            animate={{ height: 'auto', opacity: 1 }}
-                                            exit={{ height: 0, opacity: 0 }}
-                                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                                        >
-                                            <div className="pb-8 pr-12 text-base md:text-lg leading-relaxed text-black/70 font-light font-body whitespace-pre-line max-w-4xl">
-                                                {item.answer}
-                                            </div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
+                                <motion.div
+                                    id={panelId}
+                                    role="region"
+                                    aria-labelledby={triggerId}
+                                    aria-hidden={!isOpen}
+                                    initial={false}
+                                    animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                                    className="overflow-hidden"
+                                >
+                                    <div className="pb-8 pr-12 text-base md:text-lg leading-relaxed text-black/70 font-light font-body whitespace-pre-line max-w-4xl">
+                                        {item.answer}
+                                    </div>
+                                </motion.div>
                             </div>
                         );
                     })}

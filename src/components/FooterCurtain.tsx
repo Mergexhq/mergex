@@ -66,6 +66,12 @@ export default function FooterCurtain() {
                         Studio
                     </Link>
                     <Link
+                        href="/partners"
+                        className="font-clash text-sm xl:text-base font-normal tracking-wide text-white/70 hover:text-white transition-colors"
+                    >
+                        Partners
+                    </Link>
+                    <Link
                         href="/contact"
                         className="font-clash text-sm xl:text-base font-normal tracking-wide text-white/70 hover:text-white transition-colors"
                     >
