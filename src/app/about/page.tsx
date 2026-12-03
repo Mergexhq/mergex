@@ -5,6 +5,24 @@ import { getPageBreadcrumbSchema } from '@/knowledge/schema';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://themergex.in';
 
+/**
+ * Founders shown in "A Note From The Founders".
+ * Order matches their position in /about/founders.webp (left, right).
+ * signatureSrc: path to a real handwritten signature (transparent PNG/SVG in
+ * /public/about). Until one is set, the name is rendered in a script typeface
+ * as a visual placeholder.
+ */
+const FOUNDERS: {
+  name: string;
+  fullName: string;
+  signedAs: string;
+  role: string;
+  signatureSrc?: string;
+}[] = [
+  { name: 'Manikandan', fullName: 'Manikandan S', signedAs: 'Manikandan S', role: 'Founder & CEO' },
+  { name: 'Sharukesh', fullName: 'Sharukesh Pachaiyappan', signedAs: 'Sharukesh P', role: 'Co-Founder & CINO' },
+];
+
 export const metadata: Metadata = {
   title: 'About - The MergeX Company',
   description:
@@ -184,66 +202,97 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ── A Note from the Founder ── */}
-        <section className="founder-section">
-          <div className="founder-inner">
+        {/* ── A Note from the Founders ── */}
+        <section className="founder-section" aria-labelledby="founder-heading">
+          <div className="founder-stack">
 
-            {/* Left - photo card */}
-            <div className="founder-photo-col">
-              <div className="founder-photo-card">
-                {/* Noise overlay on image */}
-                <div className="founder-photo-noise" aria-hidden="true" />
-                <img
-                  src="/about/manikandan-sitting.webp"
-                  alt="Manikandan S - Founder & CEO of MergeX"
-                  className="founder-photo-img"
-                  draggable={false}
-                />
-                {/* Caption bar */}
-                <div className="founder-photo-caption">
-                  <p className="founder-caption-name">Manikandan S</p>
-                  <p className="founder-caption-role">Founder &amp; CEO</p>
+            {/* Shared photograph - both founders, equal weight */}
+            <figure className="founder-photo-card founder-photo-card--wide">
+              <div className="founder-photo-noise" aria-hidden="true" />
+              <img
+                src="/about/founders.webp"
+                alt="Manikandan S, Founder & CEO, and Sharukesh Pachaiyappan, Co-Founder & CINO, the founders of MergeX"
+                className="founder-photo-img founder-photo-img--wide"
+                width={1672}
+                height={941}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+              {/* Caption bar - each name sits under its founder (left / right in the photo) */}
+              <figcaption className="founder-photo-caption founder-photo-caption--pair">
+                {FOUNDERS.map((founder) => (
+                  <div key={founder.name} className="founder-caption-item">
+                    <p className="founder-caption-name">{founder.fullName}</p>
+                    <p className="founder-caption-role">{founder.role}</p>
+                  </div>
+                ))}
+              </figcaption>
+            </figure>
+
+            <div className="founder-inner">
+              {/* Left - label */}
+              <div className="founder-label-col">
+                <h2 id="founder-heading" className="founder-eyebrow">A Note From The Founders</h2>
+              </div>
+
+              {/* Right - shared note */}
+              <div className="founder-content-col">
+                <div className="founder-body">
+                  <p>
+                    Technology is changing faster than ever, yet many businesses still struggle with disconnected systems, inefficient workflows, and digital experiences that no longer meet modern expectations.
+                  </p>
+                  <p>
+                    We started MergeX with a simple belief: technology should solve problems, not create them.
+                  </p>
+                  <p>
+                    We don&apos;t aim to do everything. We focus on a carefully selected set of disciplines &mdash; software, artificial intelligence, and creative production &mdash; and approach every project with curiosity, precision, and long-term thinking.
+                  </p>
+                  <p>
+                    We believe in clarity over complexity, quality over quantity, and meaningful outcomes over short-term trends.
+                  </p>
+                  <p>
+                    MergeX is still at the beginning of its journey, but the standard we want to build with is already clear. Our goal is to create work that remains useful, reliable, and relevant long after it is delivered.
+                  </p>
+                  <p>
+                    Thank you for taking the time to learn about us. We hope to have the opportunity to build something meaningful together.
+                  </p>
                 </div>
-              </div>
-            </div>
 
-            {/* Right - note content */}
-            <div className="founder-content-col">
-              <p className="founder-eyebrow">A Note from the Founder</p>
-
-              <div className="founder-body">
-                <p>
-                  Technology is changing faster than ever, yet many businesses still struggle with disconnected systems, inefficient workflows, and digital experiences that no longer meet modern expectations.
-                </p>
-                <p>
-                  MergeX was built with a simple belief: technology should solve problems, not create them.
-                </p>
-                <p>
-                  We don&apos;t try to be everything. We focus on a small number of disciplines-software, artificial intelligence, and creative production-and commit ourselves to doing them exceptionally well.
-                </p>
-                <p>
-                  Every project is approached with curiosity, precision, and long-term thinking. We value clarity over complexity, quality over quantity, and meaningful outcomes over short-term trends.
-                </p>
-                <p>
-                  MergeX is still at the beginning of its journey, but our standard is already set. We intend to build work that remains useful, reliable, and relevant long after it is delivered.
-                </p>
-                <p>
-                  Thank you for taking the time to learn about us. I hope we have the opportunity to build something meaningful together.
-                </p>
-              </div>
-
-              {/* Animated signature */}
-              <div className="founder-signature">
-                <Signature
-                  text="Manikandan"
-                  color="currentColor"
-                  fontSize={52}
-                  duration={2}
-                  delay={0.3}
-                  inView={true}
-                  once={true}
-                  className="founder-sig-svg"
-                />
+                {/* Two signatures, side by side */}
+                <div className="founder-signatures">
+                  {FOUNDERS.map((founder, i) => (
+                    <div key={founder.name} className="founder-signature">
+                      <div className="founder-sig-mark">
+                        {founder.signatureSrc ? (
+                          <img
+                            src={founder.signatureSrc}
+                            alt={`Signature of ${founder.fullName}`}
+                            className="founder-sig-img"
+                            draggable={false}
+                          />
+                        ) : (
+                          /* Placeholder: the founder's name set in a script typeface,
+                             not a handwritten signature. Replace by setting signatureSrc. */
+                          <div aria-hidden="true">
+                            <Signature
+                              text={founder.name}
+                              color="currentColor"
+                              fontSize={44}
+                              duration={2}
+                              delay={0.3 + i * 0.6}
+                              inView={true}
+                              once={true}
+                              className="founder-sig-svg"
+                            />
+                          </div>
+                        )}
+                      </div>
+                      <p className="founder-sig-name">{founder.signedAs}</p>
+                      <p className="founder-sig-role">{founder.role}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 

@@ -430,26 +430,32 @@
   z-index: 2;
 }
 
-.founder-inner {
+.founder-stack {
   max-width: 1400px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.founder-inner {
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: 5rem;
   align-items: start;
 }
 
-/* ── Left: Photo card ── */
-.founder-photo-col {
-  /* intentionally not sticky - avoids scroll sync misalignment */
-}
-
+/* ── Shared photo card ── */
 .founder-photo-card {
   position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
   background: var(--bg-secondary, #f2f0ed);
-  aspect-ratio: 4 / 5;
+  margin: 0;
+}
+
+.founder-photo-card--wide {
+  aspect-ratio: 16 / 9;
 }
 
 /* Noise layer over the photo */
@@ -471,19 +477,35 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
   display: block;
 }
 
-/* Caption bar at bottom of photo card */
+.founder-photo-img--wide {
+  object-position: center 30%;
+}
+
+/* Caption bar at bottom of photo card - one name under each founder */
 .founder-photo-caption {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 3;
-  padding: 3rem 1.5rem 1.5rem;
+  padding: 4rem 1.5rem 1.5rem;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+}
+
+.founder-photo-caption--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Inset each caption so it lines up beneath its founder in the photo */
+  padding-left: 17%;
+  padding-right: 17%;
+  gap: 2rem;
+}
+
+.founder-caption-item:last-child {
+  text-align: right;
 }
 
 .founder-caption-name {
@@ -502,11 +524,15 @@
   margin-top: 0.2rem;
 }
 
-/* ── Right: Content ── */
+/* ── Note ── */
+.founder-label-col {
+  padding-top: 0.5rem;
+}
+
 .founder-content-col {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 3rem;
   padding-top: 0.5rem;
 }
 
@@ -531,15 +557,63 @@
   font-weight: 400;
 }
 
-/* Signature area */
+/* Signatures - two equal columns, shared baseline */
+.founder-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-primary) 50%, transparent);
+}
+
 .founder-signature {
-  padding-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.founder-sig-mark {
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
 }
 
 .founder-sig-svg {
   color: var(--text-primary);
   opacity: 0.85;
-  max-width: 280px;
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+}
+
+.founder-sig-img {
+  max-height: 100%;
+  max-width: 240px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.dark .founder-sig-img {
+  filter: invert(1);
+}
+
+.founder-sig-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.founder-sig-role {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
 }
 
 /* ── Responsive ── */
@@ -548,13 +622,18 @@
     padding: 5rem 1.5rem 0;
   }
 
-  .founder-inner {
-    grid-template-columns: 1fr;
+  .founder-stack {
     gap: 3rem;
   }
 
-  .founder-photo-col {
-    max-width: 320px;
+  .founder-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .founder-photo-caption--pair {
+    padding-left: 12%;
+    padding-right: 12%;
   }
 }
 
@@ -563,12 +642,54 @@
     padding: 4rem 1.25rem 0;
   }
 
-  .founder-photo-col {
-    max-width: 100%;
+  /* Phones: tighter 3:2 crop (both founders stay fully in frame) and the
+     names move below the photo so they don't cover it. */
+  .founder-photo-card--wide {
+    aspect-ratio: auto;
+    overflow: visible;
+    background: none;
+    border-radius: 0;
   }
 
-  .founder-photo-card {
-    aspect-ratio: 3 / 4;
+  .founder-photo-img--wide,
+  .founder-photo-card--wide .founder-photo-noise {
+    aspect-ratio: 3 / 2;
+    border-radius: 1.25rem;
+  }
+
+  .founder-photo-img--wide {
+    position: relative;
+    height: auto;
+    background: var(--bg-secondary, #f2f0ed);
+  }
+
+  .founder-photo-card--wide .founder-photo-noise {
+    bottom: auto;
+  }
+
+  .founder-photo-caption--pair {
+    position: static;
+    background: none;
+    padding: 1rem 0.25rem 0;
+    gap: 1rem;
+  }
+
+  .founder-photo-caption--pair .founder-caption-name {
+    color: var(--text-primary);
+    font-size: 0.85rem;
+  }
+
+  .founder-photo-caption--pair .founder-caption-role {
+    color: var(--text-tertiary);
+    font-size: 0.66rem;
+  }
+
+  .founder-signatures {
+    gap: 1.25rem;
+  }
+
+  .founder-sig-mark {
+    height: 72px;
   }
 }
 
